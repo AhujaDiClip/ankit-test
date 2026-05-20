@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankit Pathak | Professional Video Editor</title>
+    <!-- Tailwind & Google Fonts/Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        heading: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        background: '#000000',
+                        surface: '#0a0a0a',
+                        surfaceLight: '#141414',
+                        primary: '#D4AF37',
+                        primaryHover: '#F3E5AB',
+                        accent: '#C0C0C0',
+                        highlight: '#B87333',
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-fast': 'float 4s ease-in-out infinite',
+                        'marquee': 'marquee 30s linear infinite',
+                        'gradient-x': 'gradient-x 8s ease infinite',
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'float': { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+                        'marquee': { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-50%)' } },
+                        'gradient-x': { '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' }, '50%': { 'background-size': '200% 200%', 'background-position': 'right center' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #000000; color: #d1d5db; overflow-x: hidden; cursor: none; }
+ 
+        .film-grain { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9997; opacity: 0.035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); animation: grain 1s steps(10) infinite; }
+        @keyframes grain { 0%, 100% { transform: translate(0, 0); } 10% { transform: translate(-5%, -10%); } 30% { transform: translate(3%, -15%); } 50% { transform: translate(12%, 9%); } 70% { transform: translate(9%, 4%); } 90% { transform: translate(-1%, 7%); } }
+ 
+        #preloader { position: fixed; inset: 0; background-color: #000000; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+ 
+        .hero-elem { opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+        body.loaded .hero-elem { opacity: 1; transform: translateY(0); }
+        body.loaded .hero-elem-1 { transition-delay: 0.2s; }
+        body.loaded .hero-elem-2 { transition-delay: 0.4s; }
+        body.loaded .hero-elem-3 { transition-delay: 0.6s; }
+        body.loaded .hero-elem-4 { transition-delay: 0.8s; }
+ 
+        .metallic-text { background: linear-gradient(90deg, #C0C0C0 0%, #D4AF37 25%, #FFF8E7 50%, #D4AF37 75%, #C0C0C0 100%); background-size: 200% auto; color: #fff; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+ 
+        .sleek-hover { transition: all 0.3s ease; }
+        .sleek-hover:hover { color: #D4AF37; text-shadow: 0 0 8px rgba(212, 175, 55, 0.4); }
+ 
+        /* ---- CURSOR ELEMENTS ---- */
+        .cursor-dot { width: 8px; height: 8px; background-color: #D4AF37; border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s, background-color 0.2s, opacity 0.2s; box-shadow: 0 0 10px #D4AF37, 0 0 20px #D4AF37; }
+        .cursor-outline { width: 44px; height: 44px; border: 2px solid rgba(212, 175, 55, 0.8); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: width 0.3s ease-out, height 0.3s ease-out, background-color 0.3s ease-out, border-color 0.3s ease-out; box-shadow: 0 0 15px rgba(212, 175, 55, 0.4), inset 0 0 10px rgba(212, 175, 55, 0.2); }
+        body.hovering .cursor-dot { width: 4px; height: 4px; opacity: 0.5; }
+        body.hovering .cursor-outline { width: 75px; height: 75px; background-color: rgba(212, 175, 55, 0.15); border-color: #D4AF37; backdrop-filter: blur(2px); box-shadow: 0 0 25px rgba(212, 175, 55, 0.6), inset 0 0 15px rgba(212, 175, 55, 0.4); }
+        @media (max-width: 968px) { body { cursor: auto; } .cursor-dot, .cursor-outline { display: none; } }
+ 
+        .type-cursor::after { content: '|'; animation: blink 1s step-start infinite; color: #D4AF37; font-weight: 300; }
+        @keyframes blink { 50% { opacity: 0; } }
+ 
+        .glass { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .glass-card { background: #0a0a0a; border: 1px solid #1a1a1a; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .glass-card:hover { border-color: rgba(212, 175, 55, 0.4); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.1); }
+ 
+        .reveal { opacity: 0; will-change: opacity, transform; transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.fade-up { transform: translateY(30px); }
+        .reveal.fade-right { transform: translateX(-30px); }
+        .reveal.scale-in { transform: scale(0.95); }
+        .reveal.is-visible { opacity: 1; transform: translate(0) scale(1); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+ 
+        .title-underline { width: 60px; height: 2px; background: linear-gradient(to right, #D4AF37, #C0C0C0); margin: 0 auto 1.5rem; }
+        .text-gradient { background: linear-gradient(to right, #D4AF37, #C0C0C0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+ 
+        .tilt-card { transform-style: preserve-3d; }
+        .tilt-card-content { transform: translateZ(20px); position: relative; z-index: 1; pointer-events: auto; }
+        .glass-card { position: relative; overflow: hidden; }
+        .glass-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(212, 175, 55, 0.05), transparent 40%); opacity: 0; transition: opacity 0.5s; pointer-events: none; z-index: 0; }
+        .glass-card:hover::before { opacity: 1; }
+ 
+        .theme-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.875rem 2rem; background: transparent; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.05em; border-radius: 4px; transition: all 0.3s ease; }
+        .gold-btn { color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.5); }
+        .gold-btn:hover, .filter-btn.active { background: rgba(212, 175, 55, 0.1); border-color: #D4AF37; box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); color: #D4AF37; }
+        .silver-btn { color: #C0C0C0; border: 1px solid rgba(192, 192, 192, 0.4); }
+        .silver-btn:hover { background: rgba(192, 192, 192, 0.08); border-color: #C0C0C0; box-shadow: 0 0 15px rgba(192, 192, 192, 0.15); color: #ffffff; }
+ 
+        .magnetic-btn { transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); will-change: transform; display: inline-flex; }
+ 
+        .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease-out; }
+        .faq-answer > div { overflow: hidden; }
+        .faq-item.active .faq-answer { grid-template-rows: 1fr; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); color: #D4AF37; }
+ 
+        /* ===== GAME OVERLAY ===== */
+        #gameOverlay {
+            display: none; position: fixed; inset: 0; z-index: 500;
+            background: #000; flex-direction: column; align-items: center; justify-content: center;
+            font-family: 'Inter', sans-serif;
+        }
+        #gameOverlay.active { display: flex; }
+        #gameCanvas { display: block; background: #050505; max-width: 100%; max-height: 100%; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.2); box-shadow: 0 0 40px rgba(0, 242, 254, 0.1), 0 0 40px rgba(212, 175, 55, 0.1); }
+        #gameOverlay::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 10;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+        }
+        #gameOverlay::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 9;
+            background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.9) 100%);
+        }
+        #gameCloseBtn {
+            position: absolute; top: 20px; right: 24px; z-index: 20;
+            color: #fff; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 20px; font-family: 'Inter', sans-serif;
+            font-size: 11px; letter-spacing: 0.2em; cursor: pointer; font-weight: 600;
+            transition: all 0.3s; text-transform: uppercase; border-radius: 30px; backdrop-filter: blur(5px);
+        }
+        #gameCloseBtn:hover { color: #00f2fe; border-color: #00f2fe; box-shadow: 0 0 15px rgba(0, 242, 254, 0.4); background: rgba(0, 242, 254, 0.1); }
+ 
+        /* Floating game button */
+        #gameFloatBtn {
+            position: fixed; bottom: 24px; left: 24px; z-index: 90;
+            width: 60px; height: 60px; border-radius: 50%;
+            background: #050505; border: 1px solid #222;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 2px; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #gameFloatBtn:hover { border-color: #D4AF37; box-shadow: 0 0 20px rgba(212,175,55,0.4); transform: scale(1.05); }
+        #gameFloatBtn .game-icon { color: #888; transition: color 0.3s; }
+        #gameFloatBtn:hover .game-icon { color: #D4AF37; }
+        #gameFloatBtn .game-label { font-size: 8px; letter-spacing: 0.12em; color: #666; text-transform: uppercase; font-family: monospace; transition: color 0.3s; }
+        #gameFloatBtn:hover .game-label { color: rgba(212,175,55,0.8); }
+        #gameFloatBtn::before {
+            content: ''; position: absolute; inset: -4px; border-radius: 50%;
+            border: 1px solid rgba(212,175,55,0.15);
+            animation: gamePulse 2.5s ease-in-out infinite;
+        }
+        @keyframes gamePulse { 0%,100%{transform:scale(1);opacity:0.3;} 50%{transform:scale(1.15);opacity:0.8;} }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary/20 selection:text-primary">
+ 
+    <!-- Cursor elements -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+ 
+    <!-- Cinematic Preloader -->
+    <div id="preloader">
+        <div class="relative overflow-hidden mb-6 flex flex-col items-center">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-heading text-[#111] tracking-[0.25em] uppercase font-bold relative pb-2 w-max">
+                Ankit Pathak
+                <span id="loading-fill-text" class="absolute top-0 left-0 w-0 h-full overflow-hidden text-primary whitespace-nowrap transition-all duration-150 ease-out border-r-2 border-primary drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]">
+                    Ankit Pathak
+                </span>
+            </h1>
+        </div>
+        <div class="flex items-center gap-3 text-accent font-sans tracking-[0.3em] text-[10px] uppercase font-bold mt-2">
+            <i data-lucide="video" class="w-3 h-3 text-primary animate-pulse"></i>
+            Rendering Sequence <span id="loading-text" class="text-primary ml-2 w-[40px] text-left">0%</span>
+        </div>
+    </div>
+ 
+    <div class="film-grain"></div>
+ 
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-accent via-primary to-highlight z-[100] w-0 transition-all duration-150 ease-out shadow-[0_0_8px_rgba(212,175,55,0.4)]"></div>
+ 
+    <!-- Video Modal -->
+    <div id="videoModal" class="fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-md flex items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="relative w-full max-w-5xl mx-4 transform scale-95 transition-transform duration-300" id="videoModalContent">
+            <button id="closeModal" class="absolute -top-12 right-0 text-gray-400 hover:text-primary transition-colors hover-target text-3xl font-light">&times;</button>
+            <div class="relative pt-[56.25%] w-full bg-black rounded-lg overflow-hidden shadow-[0_0_30px_rgba(212,175,55,0.15)] border border-primary/20" id="videoContainer">
+                <iframe id="modalVideo" class="absolute inset-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <header class="fixed top-0 w-full z-50 glass transition-all duration-300 border-b border-primary/10" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-[70px]">
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-sans font-semibold text-lg tracking-tight flex items-center gap-2 hover-target sleek-hover text-white">
+                        <i data-lucide="video" class="w-4 h-4 text-primary"></i>
+                        Ankit Pathak <span class="text-gray-600 font-light hidden sm:inline">/</span> <span class="hidden sm:inline font-light text-accent text-sm">VideoEditor</span>
+                    </a>
+                </div>
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="#home" class="text-accent hover:text-primary text-sm font-medium transition-colors hover-target magnetic-btn">Home</a>
+                    <a href="#about" class="text-accent hover:text-primary text-sm font-medium transition-colors hover-target magnetic-btn">About</a>
+                    <a href="#services" class="text-accent hover:text-primary text-sm font-medium transition-colors hover-target magnetic-btn">Services</a>
+                    <a href="#work" class="text-accent hover:text-primary text-sm font-medium transition-colors hover-target magnetic-btn">Work</a>
+                    <a href="#testimonials" class="text-accent hover:text-primary text-sm font-medium transition-colors hover-target magnetic-btn">Testimonials</a>
+                    <a href="#contact" class="text-accent hover:text-primary text-sm font-medium transition-colors hover-target magnetic-btn">Contact</a>
+                </nav>
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-accent hover:text-primary focus:outline-none p-2 hover-target">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#050505]/95 backdrop-blur-xl border-b border-primary/20 absolute w-full shadow-2xl">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#home" class="mobile-link block px-3 py-3 text-sm font-medium text-accent hover:text-primary hover:bg-primary/5 rounded">Home</a>
+                <a href="#about" class="mobile-link block px-3 py-3 text-sm font-medium text-accent hover:text-primary hover:bg-primary/5 rounded">About</a>
+                <a href="#services" class="mobile-link block px-3 py-3 text-sm font-medium text-accent hover:text-primary hover:bg-primary/5 rounded">Services</a>
+                <a href="#work" class="mobile-link block px-3 py-3 text-sm font-medium text-accent hover:text-primary hover:bg-primary/5 rounded">Work</a>
+                <a href="#testimonials" class="mobile-link block px-3 py-3 text-sm font-medium text-accent hover:text-primary hover:bg-primary/5 rounded">Testimonials</a>
+                <a href="#contact" class="mobile-link block px-3 py-3 text-sm font-medium text-accent hover:text-primary hover:bg-primary/5 rounded">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-[#000000]">
+        <div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-primary/5 rounded-full mix-blend-screen filter blur-[150px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-accent/5 rounded-full mix-blend-screen filter blur-[150px] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxwYXRoIGQ9Ik0wIDBoNDB2NDBIMHoiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTAgMTBoNDBNMTAgMHY0ME0wIDIwaDQwTTIwIDB2NDBNMCAzMGg0ME0zMCAwdjQwIiBzdHJva2U9InJnYmEoMjEyLDE3NSw1NSwwLjAyKSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjwvc3ZnPg==')] pointer-events-none opacity-40 z-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-left">
+                    <div class="hero-elem hero-elem-1 inline-block px-3 py-1 rounded border border-primary/20 bg-primary/5 mb-6">
+                        <span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-primary flex items-center gap-2">
+                            <span class="relative flex h-1.5 w-1.5">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
+                            </span>
+                            Available for new projects
+                        </span>
+                    </div>
+                    <h1 class="hero-elem hero-elem-2 font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4">
+                        <span class="block metallic-text drop-shadow-[0_0_15px_rgba(212,175,55,0.15)]">Ankit Pathak</span>
+                        <span class="text-2xl md:text-3xl lg:text-4xl mt-2 block font-normal h-[50px] md:h-[60px] font-sans text-accent">
+                            <span id="typewriter" class="font-medium type-cursor"></span>
+                        </span>
+                    </h1>
+                    <p class="hero-elem hero-elem-3 text-base md:text-lg text-gray-400 mb-10 max-w-lg leading-relaxed font-sans font-light">
+                        I'm a freelance video editor who transforms raw footage into compelling stories that keep viewers watching. With a focus on retention-driven editing, I help creators scale their impact.
+                    </p>
+                    <div class="hero-elem hero-elem-4 flex flex-wrap gap-4 font-sans">
+                        <a href="#work" class="theme-btn gold-btn magnetic-btn hover-target inline-block">View My Work <i data-lucide="arrow-right" class="w-4 h-4 ml-1 inline-block -mt-0.5"></i></a>
+                        <a href="#contact" class="theme-btn silver-btn magnetic-btn hover-target inline-block">Let's Work Together</a>
+                    </div>
+                </div>
+                <div class="hero-elem hero-elem-4 hidden lg:flex justify-center relative">
+                    <div class="relative w-[320px] h-[320px] lg:w-[420px] lg:h-[420px] rounded-full border border-[#2a2a2a] shadow-2xl overflow-hidden bg-[#050505] z-10 group hover:border-primary/50 transition-colors duration-500">
+                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=800&auto=format&fit=crop" onerror="this.src='https://placehold.co/800x800/0a0a0a/d4af37?text=Ankit+Pathak'" alt="Ankit Pathak - Video Editor" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700 relative z-0 opacity-80 group-hover:opacity-100 grayscale hover:grayscale-0">
+                        <div class="absolute inset-0 border-[2px] border-transparent rounded-full group-hover:border-primary/40 transition-all duration-700 pointer-events-none z-10 box-border shadow-[inset_0_0_20px_rgba(212,175,55,0.2)] opacity-0 group-hover:opacity-100"></div>
+                    </div>
+                    <div class="absolute top-[15%] right-[10%] z-20 w-12 h-12 rounded-full bg-[#0a0a0a] border border-[#2a2a2a] flex items-center justify-center shadow-lg animate-float-slow text-primary">
+                        <i data-lucide="video" class="w-5 h-5"></i>
+                    </div>
+                    <div class="absolute bottom-[25%] left-[5%] z-20 w-12 h-12 rounded-full bg-[#0a0a0a] border border-[#2a2a2a] flex items-center justify-center shadow-lg animate-float-fast text-accent" style="animation-delay: 0.5s;">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-elem hero-elem-4 absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center opacity-50 animate-bounce cursor-pointer hover:opacity-100 transition-opacity hover:text-primary text-accent hover-target magnetic-btn" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-[#050505] relative border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-header reveal fade-up text-center">
+                <h2 class="text-accent font-sans tracking-[0.2em] uppercase text-xs mb-3 font-semibold">Who I Am</h2>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-white">About Me</h3>
+                <div class="title-underline"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center mt-12">
+                <div class="reveal fade-right flex justify-center md:col-span-1">
+                    <div class="relative w-[260px] h-[260px] rounded-full p-[2px] bg-gradient-to-tr from-[#333] via-primary/50 to-accent group shadow-[0_0_20px_rgba(212,175,55,0.15)]">
+                        <div class="w-full h-full rounded-full overflow-hidden border-[6px] border-[#050505]">
+                            <img src="https://images.unsplash.com/photo-1626379953822-baec19c3accd?q=80&w=800&auto=format&fit=crop" onerror="this.src='https://placehold.co/800x800/0a0a0a/ffffff?text=Ankit+Pathak'" alt="Ankit Pathak" class="w-full h-full object-cover transition duration-700 scale-105 group-hover:scale-100 opacity-80 group-hover:opacity-100 grayscale hover:grayscale-0">
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal fade-up delay-200 space-y-5 md:col-span-2 font-sans">
+                    <p class="text-gray-300 leading-relaxed text-base font-light">Hi, I'm <strong class="text-primary font-medium">Ankit Pathak</strong>, a passionate Video Editor with over 4 years of experience in creating engaging and impactful videos. I primarily work with Adobe Premiere Pro and After Effects to turn raw footage into content that is both visually appealing and strategically edited.</p>
+                    <p class="text-gray-400 leading-relaxed text-base font-light">Over the years, I've had the opportunity to work with some amazing creators and professionals from around the world, including collaborating with a top YouTube strategist from the USA. I've also worked alongside Top Rated editors on Upwork and contributed to projects with leading agencies from India and Australia.</p>
+                    <div class="p-5 mt-4 rounded bg-[#0a0a0a] border-l-2 border-primary relative overflow-hidden shadow-[inset_0_0_15px_rgba(212,175,55,0.03)] hover:border-accent transition-colors">
+                        <p class="text-accent text-sm font-medium italic relative z-10 leading-relaxed">"My goal is simple: Create videos that not only look cinematic but actively perform. Whether it's YouTube videos, podcasts, or social media content, I focus on delivering edits that help brands grow."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20 reveal fade-up" id="stats-container">
+                <div class="glass-card p-8 text-center rounded tilt-card"><div class="tilt-card-content"><h4 class="font-heading text-4xl font-bold text-white mb-2 flex justify-center items-center"><span class="counter" data-target="100">0</span><span class="text-primary font-sans text-2xl ml-1">+</span></h4><p class="text-accent text-[10px] uppercase tracking-[0.2em] font-semibold">Videos Edited</p></div></div>
+                <div class="glass-card p-8 text-center rounded tilt-card delay-100"><div class="tilt-card-content"><h4 class="font-heading text-4xl font-bold text-white mb-2 flex justify-center items-center"><span class="counter" data-target="10">0</span><span class="text-primary font-sans text-2xl ml-1">+</span></h4><p class="text-accent text-[10px] uppercase tracking-[0.2em] font-semibold">Million Views</p></div></div>
+                <div class="glass-card p-8 text-center rounded tilt-card delay-200"><div class="tilt-card-content"><h4 class="font-heading text-4xl font-bold text-white mb-2 flex justify-center items-center"><span class="counter" data-target="50">0</span><span class="text-primary font-sans text-2xl ml-1">+</span></h4><p class="text-accent text-[10px] uppercase tracking-[0.2em] font-semibold">Happy Clients</p></div></div>
+            </div>
+            <div class="mt-24 pt-10 border-t border-white/5 overflow-hidden reveal fade-up">
+                <h3 class="font-sans text-xs uppercase tracking-[0.2em] font-semibold text-accent text-center mb-8">Trusted by Premium Brands & Creative Software</h3>
+                <div class="relative flex overflow-x-hidden whitespace-nowrap mask-image-gradient py-4">
+                    <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#050505] to-transparent z-10"></div>
+                    <div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#050505] to-transparent z-10"></div>
+                    <div class="animate-marquee flex gap-10 items-center px-4">
+                        <div class="w-[140px] h-[70px] bg-[#0a0a0a] rounded flex items-center justify-center p-3 border border-[#1a1a1a] hover:border-primary hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition duration-300 flex-shrink-0 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 cursor-pointer"><img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" class="w-full h-full object-contain" alt="Premiere Pro"></div>
+                        <div class="w-[140px] h-[70px] bg-[#0a0a0a] rounded flex items-center justify-center p-3 border border-[#1a1a1a] hover:border-primary hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition duration-300 flex-shrink-0 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 cursor-pointer"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" class="w-full h-full object-contain" alt="After Effects"></div>
+                        <div class="w-[140px] h-[70px] bg-[#0a0a0a] rounded flex items-center justify-center p-3 border border-[#1a1a1a] hover:border-primary hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition duration-300 flex-shrink-0 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 cursor-pointer"><img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" class="w-full h-full object-contain" alt="Photoshop"></div>
+                        <div class="w-[140px] h-[70px] bg-[#0a0a0a] rounded flex items-center justify-center p-3 border border-[#1a1a1a] hover:border-primary hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition duration-300 flex-shrink-0 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 cursor-pointer"><img src="https://placehold.co/140x70/0a0a0a/ffffff?text=Upwork+agency" class="w-full h-full object-contain" alt="Upwork"></div>
+                        <div class="w-[140px] h-[70px] bg-[#0a0a0a] rounded flex items-center justify-center p-3 border border-[#1a1a1a] hover:border-primary hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition duration-300 flex-shrink-0 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 cursor-pointer"><img src="https://placehold.co/140x70/0a0a0a/ffffff?text=Creative+US" class="w-full h-full object-contain" alt="US Strategy"></div>
+                        <div class="w-[140px] h-[70px] bg-[#0a0a0a] rounded flex items-center justify-center p-3 border border-[#1a1a1a] hover:border-primary hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition duration-300 flex-shrink-0 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 cursor-pointer"><img src="https://placehold.co/140x70/0a0a0a/ffffff?text=GoldCoast+AU" class="w-full h-full object-contain" alt="Australian Agency"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-[#000000] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-header reveal fade-up text-center">
+                <h2 class="text-accent font-sans tracking-[0.2em] uppercase text-xs mb-3 font-semibold">What I Offer</h2>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-white">Editing Services</h3>
+                <div class="title-underline"></div>
+                <p class="text-gray-400 max-w-xl mx-auto text-sm font-light leading-relaxed">High-impact, tailored editing styles crafted to enhance retention, deliver your message clearly, and skyrocket viewer engagement metrics.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16 font-sans">
+                <!-- Service 1 -->
+                <div class="glass-card p-8 rounded tilt-card reveal fade-up">
+                    <div class="tilt-card-content">
+                        <div class="w-12 h-12 bg-primary/10 rounded border border-primary/20 flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="youtube" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-white mb-3">YouTube Long-Form</h4>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">Masterfully paced documentary-style storytelling, clean transitions, motion graphics overlays, and audio soundscapes built for optimal audience retention rates.</p>
+                        <ul class="text-xs text-accent space-y-2 font-light">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Pacing optimization</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Custom motion design</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> B-roll sequencing & graphics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card p-8 rounded tilt-card reveal fade-up delay-100">
+                    <div class="tilt-card-content">
+                        <div class="w-12 h-12 bg-primary/10 rounded border border-primary/20 flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-white mb-3">Reels, Shorts & TikToks</h4>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">Micro-content engineered for virality. Captivating hooks, dynamic colorful kinetic captions, custom emojis, sound effects, and hyper-fast pacing.</p>
+                        <ul class="text-xs text-accent space-y-2 font-light">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Subtitles & Custom emojis</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Loop transitions & zoom cuts</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Sound effects overlay</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card p-8 rounded tilt-card reveal fade-up delay-200">
+                    <div class="tilt-card-content">
+                        <div class="w-12 h-12 bg-primary/10 rounded border border-primary/20 flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="mic" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-white mb-3">Podcasts & Interviews</h4>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">Polished multi-cam editing with dynamic speaker camera switching, pristine background noise removal, custom overlays, and high-quality audiograms.</p>
+                        <ul class="text-xs text-accent space-y-2 font-light">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Noise cancellation & EQ</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Multi-cam seamless cutting</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Title lower-thirds</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card p-8 rounded tilt-card reveal fade-up">
+                    <div class="tilt-card-content">
+                        <div class="w-12 h-12 bg-primary/10 rounded border border-primary/20 flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-white mb-3">Color Grading & FX</h4>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">Premium cinematic look matching, precise exposure balancing, and color grading utilizing custom LUT structures inside Premiere & Lumetri.</p>
+                        <ul class="text-xs text-accent space-y-2 font-light">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Camera profile matching</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Cinematic style grades</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Skin tone preservation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass-card p-8 rounded tilt-card reveal fade-up delay-100">
+                    <div class="tilt-card-content">
+                        <div class="w-12 h-12 bg-primary/10 rounded border border-primary/20 flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-white mb-3">Commercials & Ads</h4>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">Optimized visual flow for promotional work. Highly convincing call-to-actions, stock integration, text graphics, and driving tempo.</p>
+                        <ul class="text-xs text-accent space-y-2 font-light">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Attention-grabbing intro hooks</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Fast-paced visual editing</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Visualizing technical benefits</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass-card p-8 rounded tilt-card reveal fade-up delay-200">
+                    <div class="tilt-card-content">
+                        <div class="w-12 h-12 bg-primary/10 rounded border border-primary/20 flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-white mb-3">Sound Design</h4>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">Rich audio tracking using whooshes, ambient backgrounds, bass drops, sound design accents, and license-free premium audio scores.</p>
+                        <ul class="text-xs text-accent space-y-2 font-light">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Sound fx sequencing</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Music beat synchronization</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Voiceover compression & levelling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="py-24 bg-[#050505] border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-header reveal fade-up text-center">
+                <h2 class="text-accent font-sans tracking-[0.2em] uppercase text-xs mb-3 font-semibold">Latest Masterpieces</h2>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-white">Portfolio Showcase</h3>
+                <div class="title-underline"></div>
+            </div>
+
+            <!-- Filtering buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mt-8 mb-12 reveal fade-up font-sans">
+                <button class="filter-btn active theme-btn gold-btn hover-target" data-category="all">All Projects</button>
+                <button class="filter-btn theme-btn silver-btn hover-target" data-category="youtube">YouTube Long-form</button>
+                <button class="filter-btn theme-btn silver-btn hover-target" data-category="shorts">Shorts & Reels</button>
+                <button class="filter-btn theme-btn silver-btn hover-target" data-category="commercials">Commercials</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-6" id="portfolio-grid">
+                <!-- Item 1: YouTube -->
+                <div class="portfolio-item glass-card overflow-hidden rounded reveal scale-in" data-category="youtube">
+                    <div class="relative aspect-video group cursor-pointer hover-target" onclick="openPortfolioVideo('rl7CwrkjnzY')">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="Cinematic Travel YouTube Vlog">
+                        <div class="absolute inset-0 bg-black/60 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full border border-primary/40 bg-black/50 flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-primary transition duration-300 shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                                <i data-lucide="play" class="w-6 h-6 fill-primary"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 left-3 bg-black/80 px-2 py-1 text-[10px] text-primary tracking-wider rounded font-mono border border-primary/20">02:30</div>
+                    </div>
+                    <div class="p-6 font-sans">
+                        <span class="text-xs text-primary font-semibold tracking-wider uppercase">YouTube Documentary</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">My Year | Cinematic Visuals</h4>
+                        <p class="text-gray-400 text-xs font-light leading-relaxed">High retention narrative pacing, advanced color grading, custom sound-design sequence.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Shorts -->
+                <div class="portfolio-item glass-card overflow-hidden rounded reveal scale-in delay-100" data-category="shorts">
+                    <div class="relative aspect-video group cursor-pointer hover-target" onclick="openPortfolioVideo('ebXmaTUxSGk')">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="Finance Reels Hook">
+                        <div class="absolute inset-0 bg-black/60 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full border border-primary/40 bg-black/50 flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-primary transition duration-300 shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                                <i data-lucide="play" class="w-6 h-6 fill-primary"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 left-3 bg-black/80 px-2 py-1 text-[10px] text-primary tracking-wider rounded font-mono">01:45</div>
+                    </div>
+                    <div class="p-6 font-sans">
+                        <span class="text-xs text-primary font-semibold tracking-wider uppercase">Shorts / Reels</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">High Retention Short Formulation</h4>
+                        <p class="text-gray-400 text-xs font-light leading-relaxed">Engaging kinetic subtitles, fast loop transition, zooming emphasis, graphic emojis.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Commercial -->
+                <div class="portfolio-item glass-card overflow-hidden rounded reveal scale-in delay-200" data-category="commercials">
+                    <div class="relative aspect-video group cursor-pointer hover-target" onclick="openPortfolioVideo('Y9LYuqb4uYA')">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="SaaS Promo Video">
+                        <div class="absolute inset-0 bg-black/60 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full border border-primary/40 bg-black/50 flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-primary transition duration-300 shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                                <i data-lucide="play" class="w-6 h-6 fill-primary"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 left-3 bg-black/80 px-2 py-1 text-[10px] text-primary tracking-wider rounded font-mono">02:02</div>
+                    </div>
+                    <div class="p-6 font-sans">
+                        <span class="text-xs text-primary font-semibold tracking-wider uppercase">Commercials</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">Video Editor Showreel 2025</h4>
+                        <p class="text-gray-400 text-xs font-light leading-relaxed">Kinetic typography overlays, software feature visualization, high-tempo upbeat soundscapes.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: YouTube 2 -->
+                <div class="portfolio-item glass-card overflow-hidden rounded reveal scale-in" data-category="youtube">
+                    <div class="relative aspect-video group cursor-pointer hover-target" onclick="openPortfolioVideo('qzVlZ9od3uc')">
+                        <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="Podcast Highlights Setup">
+                        <div class="absolute inset-0 bg-black/60 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full border border-primary/40 bg-black/50 flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-primary transition duration-300 shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                                <i data-lucide="play" class="w-6 h-6 fill-primary"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 left-3 bg-black/80 px-2 py-1 text-[10px] text-primary tracking-wider rounded font-mono">03:15</div>
+                    </div>
+                    <div class="p-6 font-sans">
+                        <span class="text-xs text-primary font-semibold tracking-wider uppercase">YouTube Animation</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">Showcase & 2D Motion Graphics</h4>
+                        <p class="text-gray-400 text-xs font-light leading-relaxed">Dynamic multicam track switches, sound restoration, voice enhancers, clean graphics overlays.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Shorts 2 -->
+                <div class="portfolio-item glass-card overflow-hidden rounded reveal scale-in delay-100" data-category="shorts">
+                    <div class="relative aspect-video group cursor-pointer hover-target" onclick="openPortfolioVideo('Kh9PEfi0RSA')">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="Tech Review Shorts">
+                        <div class="absolute inset-0 bg-black/60 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full border border-primary/40 bg-black/50 flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-primary transition duration-300 shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                                <i data-lucide="play" class="w-6 h-6 fill-primary"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 left-3 bg-black/80 px-2 py-1 text-[10px] text-primary tracking-wider rounded font-mono">02:10</div>
+                    </div>
+                    <div class="p-6 font-sans">
+                        <span class="text-xs text-primary font-semibold tracking-wider uppercase">Shorts / Reels</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">Aesthetic Road Trip Sequence</h4>
+                        <p class="text-gray-400 text-xs font-light leading-relaxed">Ultra high aesthetic layout, crisp B-Roll, sound effect driven cuts, and modern sound design.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Commercial 2 -->
+                <div class="portfolio-item glass-card overflow-hidden rounded reveal scale-in delay-200" data-category="commercials">
+                    <div class="relative aspect-video group cursor-pointer hover-target" onclick="openPortfolioVideo('rl7CwrkjnzY')">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="Fitness Brand commercial">
+                        <div class="absolute inset-0 bg-black/60 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full border border-primary/40 bg-black/50 flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-primary transition duration-300 shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                                <i data-lucide="play" class="w-6 h-6 fill-primary"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 left-3 bg-black/80 px-2 py-1 text-[10px] text-primary tracking-wider rounded font-mono">01:00</div>
+                    </div>
+                    <div class="p-6 font-sans">
+                        <span class="text-xs text-primary font-semibold tracking-wider uppercase">Commercials</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">Cinematic Brand Promotional Cut</h4>
+                        <p class="text-gray-400 text-xs font-light leading-relaxed">Fast-beat synced hard cuts, extreme speed ramps, deep high-bass audio grading.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24 bg-[#000000] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-header reveal fade-up text-center">
+                <h2 class="text-accent font-sans tracking-[0.2em] uppercase text-xs mb-3 font-semibold">Client Gratitude</h2>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-white">Global Feedback</h3>
+                <div class="title-underline"></div>
+            </div>
+
+            <!-- Testimonial List -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16 font-sans">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded flex flex-col justify-between reveal fade-up">
+                    <div>
+                        <div class="flex text-primary gap-1 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm font-light leading-relaxed italic">"Ankit completely transformed our YouTube retention curves! The documentary-style dynamic pacing keeps viewers locked in from the first second. Outstanding edits and extremely reliable delivery."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-[#1a1a1a]">
+                        <div class="w-10 h-10 rounded-full overflow-hidden bg-primary/20 flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" onerror="this.src='https://placehold.co/100x100/0a0a0a/ffffff?text=Sarah'" class="w-full h-full object-cover" alt="Sarah J.">
+                        </div>
+                        <div>
+                            <h5 class="text-sm font-bold text-white">Sarah Jenkins</h5>
+                            <p class="text-accent text-[10px] tracking-wide">YouTube Content Strategist, USA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded flex flex-col justify-between reveal fade-up delay-100">
+                    <div>
+                        <div class="flex text-primary gap-1 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm font-light leading-relaxed italic">"Our TikTok and Instagram Shorts skyrocketed after using Ankit's kinetic text editing styles! He knows exactly how to capture attention and hold it. His understanding of micro-content kinetics is brilliant."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-[#1a1a1a]">
+                        <div class="w-10 h-10 rounded-full overflow-hidden bg-primary/20 flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" onerror="this.src='https://placehold.co/100x100/0a0a0a/ffffff?text=David'" class="w-full h-full object-cover" alt="David M.">
+                        </div>
+                        <div>
+                            <h5 class="text-sm font-bold text-white">David Miller</h5>
+                            <p class="text-accent text-[10px] tracking-wide">Agency Lead, Australia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded flex flex-col justify-between reveal fade-up delay-200">
+                    <div>
+                        <div class="flex text-primary gap-1 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm font-light leading-relaxed italic">"It was an honor collaborating with Ankit. He matches the professionalism of elite Top-Rated video editing houses. His color grading is cinema grade and his audio sequencing is extremely immersive."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-[#1a1a1a]">
+                        <div class="w-10 h-10 rounded-full overflow-hidden bg-primary/20 flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop" onerror="this.src='https://placehold.co/100x100/0a0a0a/ffffff?text=Kabir'" class="w-full h-full object-cover" alt="Kabir S.">
+                        </div>
+                        <div>
+                            <h5 class="text-sm font-bold text-white">Kabir Sen</h5>
+                            <p class="text-accent text-[10px] tracking-wide">Top Rated Upwork Editor, India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#050505] border-t border-white/5 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-header reveal fade-up text-center">
+                <h2 class="text-accent font-sans tracking-[0.2em] uppercase text-xs mb-3 font-semibold">Common Queries</h2>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-white">FAQ</h3>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="mt-12 space-y-4 font-sans reveal fade-up">
+                <!-- FAQ 1 -->
+                <div class="faq-item glass-card rounded overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-white/[0.02] transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="text-sm md:text-base font-semibold text-white">What video editing software do you use?</span>
+                        <span class="faq-icon text-accent transition-transform duration-300 text-lg font-light"><i data-lucide="plus" class="w-5 h-5"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div>
+                            <div class="px-6 pb-5 text-xs md:text-sm text-gray-400 font-light leading-relaxed">
+                                I primarily use Adobe Premiere Pro for organizing, pacing, and assembly sequencing, alongside Adobe After Effects for complex motion graphic templates, overlays, trackers, dynamic camera zooms, and intro animations.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item glass-card rounded overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-white/[0.02] transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="text-sm md:text-base font-semibold text-white">What is your turnaround time?</span>
+                        <span class="faq-icon text-accent transition-transform duration-300 text-lg font-light"><i data-lucide="plus" class="w-5 h-5"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div>
+                            <div class="px-6 pb-5 text-xs md:text-sm text-gray-400 font-light leading-relaxed">
+                                Turnaround times vary depending on length and style density. Usually, high-energy Short/Reel cuts are completed within 24–48 hours, while complex YouTube long-form videos (8–15 minutes) take approximately 3–5 business days.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item glass-card rounded overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-white/[0.02] transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="text-sm md:text-base font-semibold text-white">Do you handle project revisions?</span>
+                        <span class="faq-icon text-accent transition-transform duration-300 text-lg font-light"><i data-lucide="plus" class="w-5 h-5"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div>
+                            <div class="px-6 pb-5 text-xs md:text-sm text-gray-400 font-light leading-relaxed">
+                                Yes! Absolute client satisfaction is my focus. All packages include standard revisions (usually 2-3 rounds) to tweak visual graphics, text timing, music pacing, and aesthetic elements according to your brand voice.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item glass-card rounded overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-white/[0.02] transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="text-sm md:text-base font-semibold text-white">How do we share large video files?</span>
+                        <span class="faq-icon text-accent transition-transform duration-300 text-lg font-light"><i data-lucide="plus" class="w-5 h-5"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div>
+                            <div class="px-6 pb-5 text-xs md:text-sm text-gray-400 font-light leading-relaxed">
+                                We can seamlessly use modern fast cloud transfers. The best options are Google Drive, Dropbox, Frame.io (perfect for pin-point revisions), or WeTransfer to safely share all original project files and raw footage.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-[#000000] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-header reveal fade-up text-center">
+                <h2 class="text-accent font-sans tracking-[0.2em] uppercase text-xs mb-3 font-semibold">Get In Touch</h2>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-white">Start Your Project</h3>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-16 items-start font-sans">
+                <!-- Info Column -->
+                <div class="reveal fade-right space-y-8">
+                    <h4 class="font-heading text-2xl font-semibold text-white">Let's craft visual perfection together.</h4>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed max-w-md">Whether you want to drive crazy retention loops on social feeds or craft high-production YouTube episodes, I'm prepared to elevate your digital assets.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded bg-[#0a0a0a] border border-[#1a1a1a] flex items-center justify-center text-primary"><i data-lucide="mail" class="w-4 h-4"></i></div>
+                            <div>
+                                <p class="text-[10px] text-accent tracking-wider uppercase font-semibold">Direct Email</p>
+                                <a href="mailto:editorankitpathak@gmail.com" class="text-sm text-white hover:text-primary sleek-hover">editorankitpathak@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded bg-[#0a0a0a] border border-[#1a1a1a] flex items-center justify-center text-primary"><i data-lucide="globe" class="w-4 h-4"></i></div>
+                            <div>
+                                <p class="text-[10px] text-accent tracking-wider uppercase font-semibold">Active Locations</p>
+                                <p class="text-sm text-white">Remote Global Delivery (IST timezone)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.2em] font-bold text-accent mb-4">Connect on Socials</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 rounded-full border border-[#2a2a2a] flex items-center justify-center text-accent hover:border-primary hover:text-primary transition-colors hover-target"><i class="fa-brands fa-instagram text-sm"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full border border-[#2a2a2a] flex items-center justify-center text-accent hover:border-primary hover:text-primary transition-colors hover-target"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full border border-[#2a2a2a] flex items-center justify-center text-accent hover:border-primary hover:text-primary transition-colors hover-target"><i class="fa-brands fa-x-twitter text-sm"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full border border-[#2a2a2a] flex items-center justify-center text-accent hover:border-primary hover:text-primary transition-colors hover-target"><i class="fa-brands fa-youtube text-sm"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Column -->
+                <div class="reveal fade-up glass-card p-8 rounded-lg">
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-accent font-semibold mb-2">Your Name</label>
+                                <input type="text" id="contact-name" required class="w-full bg-black/60 border border-[#2a2a2a] rounded p-3 text-sm text-white focus:outline-none focus:border-primary transition-colors" placeholder="e.g. Alex Jones">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-accent font-semibold mb-2">Email Address</label>
+                                <input type="email" id="contact-email" required class="w-full bg-black/60 border border-[#2a2a2a] rounded p-3 text-sm text-white focus:outline-none focus:border-primary transition-colors" placeholder="e.g. alex@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-accent font-semibold mb-2">Project Category</label>
+                            <select id="contact-category" class="w-full bg-black/60 border border-[#2a2a2a] rounded p-3 text-sm text-white focus:outline-none focus:border-primary transition-colors">
+                                <option class="bg-[#050505]" value="youtube">YouTube Long-Form Video</option>
+                                <option class="bg-[#050505]" value="shorts">Reels / Shorts Pack</option>
+                                <option class="bg-[#050505]" value="podcast">Podcast Series</option>
+                                <option class="bg-[#050505]" value="commercial">Commercial / Ad Promo</option>
+                                <option class="bg-[#050505]" value="other">Other Unique Edit</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-accent font-semibold mb-2">Project Description</label>
+                            <textarea id="contact-desc" required rows="4" class="w-full bg-black/60 border border-[#2a2a2a] rounded p-3 text-sm text-white focus:outline-none focus:border-primary transition-colors" placeholder="Describe your vision, dynamic pacing preferences, references etc..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full theme-btn gold-btn hover-target font-bold">Send Cinematic Brief <i data-lucide="send" class="w-4 h-4 ml-1 inline-block -mt-0.5"></i></button>
+                    </form>
+                    <!-- Success banner inside element to avoid alert() -->
+                    <div id="form-success" class="hidden mt-4 p-4 rounded bg-primary/10 border border-primary/30 text-primary text-center text-xs tracking-wide">
+                        Project Brief Submitted Successfully! Ankit will contact you within 24 hours.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#050505] py-12 border-t border-white/5 font-sans">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div>
+                <p class="text-sm text-accent">&copy; 2026 Ankit Pathak. All visual rights reserved.</p>
+                <p class="text-[10px] text-gray-600 mt-1">Immersive Portfolio conceptualized for optimal digital performance & interaction.</p>
+            </div>
+            <div class="flex gap-6 text-xs text-accent">
+                <a href="#home" class="hover:text-primary transition-colors">Home</a>
+                <a href="#about" class="hover:text-primary transition-colors">About</a>
+                <a href="#work" class="hover:text-primary transition-colors">Work</a>
+                <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Retro Game Trigger -->
+    <button id="gameFloatBtn" class="hover-target" title="Launch Retro Arcade Screen">
+        <i data-lucide="gamepad-2" class="game-icon w-5 h-5"></i>
+        <span class="game-label">Render Run</span>
+    </button>
+
+    <!-- Retro Interactive CRT Game Overlay -->
+    <div id="gameOverlay">
+        <button id="gameCloseBtn" class="hover-target">Close Studio</button>
+        <div class="absolute top-6 left-8 z-20 text-[#00f2fe] font-mono text-[11px] tracking-widest opacity-80 hidden md:block drop-shadow-[0_0_8px_rgba(0,242,254,0.6)]">
+            SYS: CREATIVE_SUITE_ACTIVE<br>
+            CLICK OR TOUCH TO FLIP TRACKS
+        </div>
+        
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // Fast custom loader rendering percentage sequence
+            const progressFill = document.getElementById('loading-fill-text');
+            const percentLabel = document.getElementById('loading-text');
+            const preloader = document.getElementById('preloader');
+            
+            let loadPercent = 0;
+            const loadInterval = setInterval(() => {
+                loadPercent += Math.floor(Math.random() * 8) + 3;
+                if (loadPercent >= 100) {
+                    loadPercent = 100;
+                    clearInterval(loadInterval);
+                    
+                    // Finish animation smooth clip
+                    progressFill.style.width = '100%';
+                    percentLabel.innerText = '100%';
+                    setTimeout(() => {
+                        preloader.style.clipPath = 'polygon(0 0, 100% 0, 100% 0, 0 0)';
+                        document.body.classList.add('loaded');
+                        setTimeout(() => preloader.style.display = 'none', 1200);
+                        startStatsCounters();
+                    }, 400);
+                } else {
+                    progressFill.style.width = `${loadPercent}%`;
+                    percentLabel.innerText = `${loadPercent}%`;
+                }
+            }, 60);
+        });
+
+        const dot = document.querySelector('.cursor-dot');
+        const outline = document.querySelector('.cursor-outline');
+        
+        let mouseX = 0, mouseY = 0;
+        let dotX = 0, dotY = 0;
+        let outlineX = 0, outlineY = 0;
+        
+        const speedDot = 1.0; 
+        const speedOutline = 0.15; // Smooth slow lag logic
+        
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            // Lerp Dot
+            dotX += (mouseX - dotX) * speedDot;
+            dotY += (mouseY - dotY) * speedDot;
+            dot.style.left = `${dotX}px`;
+            dot.style.top = `${dotY}px`;
+            
+            // Lerp Outer Circle
+            outlineX += (mouseX - outlineX) * speedOutline;
+            outlineY += (mouseY - outlineY) * speedOutline;
+            outline.style.left = `${outlineX}px`;
+            outline.style.top = `${outlineY}px`;
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hovering hover states
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.classList.contains('hover-target') || e.target.closest('.hover-target') || e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+                document.body.classList.add('hovering');
+            }
+        });
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.classList.contains('hover-target') || e.target.closest('.hover-target') || e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+                document.body.classList.remove('hovering');
+            }
+        });
+
+        const typewriterPhrases = [
+            "Premium Video Editor.",
+            "Dynamic Storyteller.",
+            "Retention Strategist.",
+            "Visual Alchemist."
+        ];
+        let currentPhraseIndex = 0;
+        let currentCharIndex = 0;
+        let isDeleting = false;
+        const typewriterSpan = document.getElementById('typewriter');
+        
+        function type() {
+            const currentText = typewriterPhrases[currentPhraseIndex];
+            if (isDeleting) {
+                typewriterSpan.innerText = currentText.substring(0, currentCharIndex - 1);
+                currentCharIndex--;
+            } else {
+                typewriterSpan.innerText = currentText.substring(0, currentCharIndex + 1);
+                currentCharIndex++;
+            }
+            
+            let typingSpeed = isDeleting ? 40 : 80;
+            
+            if (!isDeleting && currentCharIndex === currentText.length) {
+                typingSpeed = 2200; // Hold full phrase longer
+                isDeleting = true;
+            } else if (isDeleting && currentCharIndex === 0) {
+                isDeleting = false;
+                currentPhraseIndex = (currentPhraseIndex + 1) % typewriterPhrases.length;
+                typingSpeed = 300;
+            }
+            
+            setTimeout(type, typingSpeed);
+        }
+        setTimeout(type, 1500);
+
+        function startStatsCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const speed = target / 50; 
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + speed);
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('scroll-progress').style.width = `${scrollPercent}%`;
+            
+            // Glass navbar effect on scroll down
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.background = "rgba(0, 0, 0, 0.95)";
+                nav.style.padding = "4px 0";
+            } else {
+                nav.style.background = "rgba(0, 0, 0, 0.85)";
+                nav.style.padding = "0";
+            }
+        });
+
+        // Intersection Observer for Section Transitions
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+        
+        revealElements.forEach(el => observer.observe(el));
+
+        // Mobile menu trigger
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Hide mobile menu on link clicks
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const item = button.closest('.faq-item');
+            const isActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Card Radial Hover Lighting effect
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Safe client message box logic instead of block alert()
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            document.getElementById('contact-form').reset();
+            const successBox = document.getElementById('form-success');
+            successBox.classList.remove('hidden');
+            setTimeout(() => successBox.classList.add('hidden'), 6000);
+        }
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => { b.classList.remove('active'); b.classList.add('silver-btn'); b.classList.remove('gold-btn'); });
+                btn.classList.add('active');
+                btn.classList.remove('silver-btn');
+                btn.classList.add('gold-btn');
+                
+                const category = btn.getAttribute('data-category');
+                portfolioItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.classList.remove('hidden');
+                        setTimeout(() => item.classList.remove('scale-in'), 20);
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Modal Video trigger logic
+        const videoModal = document.getElementById('videoModal');
+        const videoModalContent = document.getElementById('videoModalContent');
+        const modalVideo = document.getElementById('modalVideo');
+        const closeModalBtn = document.getElementById('closeModal');
+        
+        function openPortfolioVideo(youtubeId) {
+            modalVideo.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+            videoModal.classList.remove('hidden');
+            videoModal.classList.add('flex');
+            setTimeout(() => {
+                videoModal.classList.remove('opacity-0');
+                videoModal.classList.add('opacity-100');
+                videoModal.classList.add('pointer-events-auto');
+                videoModalContent.classList.remove('scale-95');
+                videoModalContent.classList.add('scale-100');
+            }, 10);
+        }
+        
+        function closeModal() {
+            videoModal.classList.remove('opacity-100');
+            videoModal.classList.add('opacity-0');
+            videoModal.classList.remove('pointer-events-auto');
+            videoModalContent.classList.remove('scale-100');
+            videoModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                videoModal.classList.add('hidden');
+                videoModal.classList.remove('flex');
+                modalVideo.src = '';
+            }, 300);
+        }
+        
+        closeModalBtn.addEventListener('click', closeModal);
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) closeModal();
+        });
+    </script>
+
+    <script>
+        /* RETRO GAME SYSTEM: Render Run Gravity Flip Timeline Rush */
+        const gameOverlay = document.getElementById('gameOverlay');
+        const gameCanvas = document.getElementById('gameCanvas');
+        const ctx = gameCanvas.getContext('2d');
+        const gameFloatBtn = document.getElementById('gameFloatBtn');
+        const gameCloseBtn = document.getElementById('gameCloseBtn');
+        
+        let gameActive = false;
+        let score = 0;
+        let highScore = localStorage.getItem('render_run_high_score') || 0;
+        let combo = 0;
+        let frameRateTimer = 0;
+        let gameSpeed = 3.0; // EVEN EASIER starting speed (was 3.5)
+        let trackYTop = 150;
+        let trackYBottom = 260;
+        let timelineTicks = [];
+        let obstacles = [];
+        let particles = [];
+        let renderTokens = [];
+        let floatingTexts = []; // Cool floating scores
+        let backgroundGridOffset = 0;
+        let screenShakeAmount = 0; // Screen vibration intensity
+        
+        // Tracking scaled mouse inside Canvas
+        let canvasMouseX = 0;
+        let canvasMouseY = 0;
+
+        // Button bounding box definitions for game over state
+        // Centered aesthetics
+        const replayBtnBox = { x: 230, y: 310, w: 160, h: 42, text: "REPLAY" };
+        const workBtnBox = { x: 410, y: 310, w: 200, h: 42, text: "LET'S WORK TOGETHER" };
+
+        gameCanvas.addEventListener('mousemove', (e) => {
+            const rect = gameCanvas.getBoundingClientRect();
+            // Map viewport coordinates to virtual internal canvas coordinates (800x400)
+            canvasMouseX = (e.clientX - rect.left) * (gameCanvas.width / rect.width);
+            canvasMouseY = (e.clientY - rect.top) * (gameCanvas.height / rect.height);
+        });
+
+        // Retro audio synthesizer powered by standard Web Audio API (0 dependencies, highly reliable)
+        let audioCtx = null;
+        function playBeep(freq, duration, type = "sine", sweepTo = null) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                if (sweepTo) {
+                    osc.frequency.exponentialRampToValueAtTime(sweepTo, audioCtx.currentTime + duration);
+                }
+                
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (err) {
+                // Audio Context fallback if blocked by browser policy
+            }
+        }
+
+        // Player configuration
+        const player = {
+            x: 120,
+            y: trackYBottom,
+            targetY: trackYBottom,
+            radius: 14,
+            currentTrack: 'bottom', // 'top' or 'bottom'
+            rotAngle: 0,
+            update: function() {
+                // Smooth glide to track
+                this.y += (this.targetY - this.y) * 0.25;
+                this.rotAngle += 0.05;
+            },
+            draw: function() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                
+                // Aesthetic glowing aura
+                ctx.beginPath();
+                ctx.arc(0, 0, this.radius + 12, 0, Math.PI * 2);
+                ctx.fillStyle = this.currentTrack === 'top' ? 'rgba(0, 242, 254, 0.15)' : 'rgba(212, 175, 55, 0.15)';
+                ctx.fill();
+
+                ctx.rotate(this.rotAngle);
+                
+                // Sleek Playhead Diamond
+                ctx.beginPath();
+                ctx.moveTo(18, 0);
+                ctx.lineTo(0, -14);
+                ctx.lineTo(-12, 0);
+                ctx.lineTo(0, 14);
+                ctx.closePath();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.shadowColor = '#FFFFFF';
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                
+                // Inner core
+                ctx.beginPath();
+                ctx.arc(-2, 0, 4, 0, Math.PI * 2);
+                ctx.fillStyle = this.currentTrack === 'top' ? '#00f2fe' : '#D4AF37';
+                ctx.fill();
+                
+                ctx.restore();
+            },
+            toggleTrack: function() {
+                if (this.currentTrack === 'bottom') {
+                    this.targetY = trackYTop;
+                    this.currentTrack = 'top';
+                } else {
+                    this.targetY = trackYBottom;
+                    this.currentTrack = 'bottom';
+                }
+                playBeep(340, 0.1, "sine", 680);
+                
+                // Soft elegant particles
+                for (let i = 0; i < 6; i++) {
+                    particles.push(new Particle(this.x, this.y, '#FFFFFF'));
+                }
+            }
+        };
+
+        // Floating Text Indicators
+        function FloatingText(x, y, text, color) {
+            this.x = x;
+            this.y = y;
+            this.text = text;
+            this.color = color;
+            this.alpha = 1.0;
+            this.vy = -1.0; // float slower
+            this.update = function() {
+                this.y += this.vy;
+                this.alpha -= 0.015; // fade slower
+            };
+            this.draw = function() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 8;
+                ctx.font = '800 13px Inter, sans-serif';
+                ctx.fillText(this.text, this.x, this.y);
+                ctx.restore();
+            };
+        }
+
+        // Retro game Particle logic
+        function Particle(x, y, color) {
+            this.x = x;
+            this.y = y;
+            this.vx = (Math.random() - 0.5) * 5 - 1;
+            this.vy = (Math.random() - 0.5) * 5;
+            this.radius = Math.random() * 3.5 + 1;
+            this.alpha = 1.0;
+            this.decay = Math.random() * 0.03 + 0.015;
+            this.color = color;
+            
+            this.update = function() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            };
+            this.draw = function() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 6;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            };
+        }
+
+        // Interactive Media Render Tokens (Magnet pulls towards playhead for easier gameplay!)
+        function RenderToken(track) {
+            this.track = track;
+            this.x = gameCanvas.width + 100;
+            this.y = track === 'top' ? trackYTop : trackYBottom;
+            this.radius = 11;
+            this.angle = 0;
+            this.pulse = 0;
+            this.isBonus = Math.random() > 0.8; // More bonuses!
+            
+            this.update = function() {
+                // STRONGER Magnetic Pull for easier collection
+                const dx = player.x - this.x;
+                const dy = player.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 200) { // Wider Magnet radius
+                    this.x += (player.x - this.x) * 0.15;
+                    this.y += (player.y - this.y) * 0.15;
+                } else {
+                    this.x -= gameSpeed;
+                }
+                
+                this.angle += 0.04;
+                this.pulse = Math.sin(this.angle) * 4;
+            };
+            this.draw = function() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                
+                // Beautiful glowing orbs
+                ctx.beginPath();
+                const size = this.radius + this.pulse * 0.3;
+                ctx.arc(0, 0, size, 0, Math.PI * 2);
+                
+                const color = this.isBonus ? '#00E676' : '#F3E5AB'; // Emerald or Bright Gold
+                ctx.fillStyle = color;
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 15;
+                ctx.fill();
+                
+                // Inner bright spot
+                ctx.beginPath();
+                ctx.arc(-3, -3, size * 0.3, 0, Math.PI * 2);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+                
+                ctx.restore();
+            };
+        }
+
+        // Generous Leniency Obstacles (Clear Hazard Vibe)
+        function Obstacle(track) {
+            this.track = track;
+            this.x = gameCanvas.width + 100;
+            this.y = track === 'top' ? trackYTop : trackYBottom;
+            this.width = 20;
+            this.height = 20; 
+            this.color = '#ff4e50'; // Neon Coral Red
+            this.pulseAngle = 0;
+            
+            this.update = function() {
+                this.x -= gameSpeed;
+                this.pulseAngle += 0.1;
+            };
+            this.draw = function() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 15 + Math.sin(this.pulseAngle) * 5;
+                
+                ctx.fillStyle = this.color;
+                
+                // Aesthetic rotated hazard square
+                ctx.rotate(Math.PI / 4);
+                ctx.fillRect(-this.width/2, -this.height/2, this.width, this.height);
+                
+                // Inner dark hole
+                ctx.fillStyle = '#111';
+                ctx.shadowBlur = 0;
+                ctx.fillRect(-this.width/4, -this.height/4, this.width/2, this.height/2);
+                
+                ctx.restore();
+            };
+        }
+
+        // Setup background timeline ruler increments (ticks)
+        function setupTimelineTicks() {
+            timelineTicks = [];
+            for (let i = 0; i < gameCanvas.width + 200; i += 80) {
+                timelineTicks.push({ x: i, frameNum: Math.floor(Math.random() * 900) + 100 });
+            }
+        }
+
+        // Start Game
+        let isGameOver = false;
+        function resetGame() {
+            score = 0;
+            combo = 0;
+            gameSpeed = 3.0; // Reset to slow, easy speed
+            isGameOver = false;
+            obstacles = [];
+            renderTokens = [];
+            particles = [];
+            floatingTexts = [];
+            player.currentTrack = 'bottom';
+            player.targetY = trackYBottom;
+            player.y = trackYBottom;
+            setupTimelineTicks();
+            playBeep(440, 0.4, "sine", 880);
+        }
+
+        // Keyboard triggers Spacebar
+        window.addEventListener('keydown', (e) => {
+            if (gameActive && e.code === 'Space') {
+                e.preventDefault();
+                // Cursor-only required for Replay and CTA buttons, key input ignored during gameover
+                if (!isGameOver) {
+                    player.toggleTrack();
+                }
+            }
+        });
+
+        // Toggle track on Canvas standard click/touch
+        gameCanvas.addEventListener('mousedown', (e) => {
+            if (!gameActive) return;
+
+            if (isGameOver) {
+                // Only allow click action inside buttons via cursor coordinates
+                if (canvasMouseX >= replayBtnBox.x && canvasMouseX <= (replayBtnBox.x + replayBtnBox.w) &&
+                    canvasMouseY >= replayBtnBox.y && canvasMouseY <= (replayBtnBox.y + replayBtnBox.h)) {
+                    resetGame();
+                }
+                else if (canvasMouseX >= workBtnBox.x && canvasMouseX <= (workBtnBox.x + workBtnBox.w) &&
+                         canvasMouseY >= workBtnBox.y && canvasMouseY <= (workBtnBox.y + workBtnBox.h)) {
+                    // Smooth scroll directly back to contact portion
+                    gameActive = false;
+                    gameOverlay.classList.remove('active');
+                    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Auto-focus name field with custom notification
+                    setTimeout(() => {
+                        const targetField = document.getElementById('contact-name');
+                        if (targetField) {
+                            targetField.focus();
+                            // Pre-fill fields with fun context
+                            document.getElementById('contact-desc').value = "Hey Ankit! Played your Timeline game. I want to build a stress-free video strategy with you.";
+                        }
+                    }, 800);
+                }
+            } else {
+                player.toggleTrack();
+            }
+        });
+
+        function resizeGame() {
+            const width = Math.min(window.innerWidth - 32, 800);
+            gameCanvas.style.width = `${width}px`;
+            gameCanvas.style.height = `${width / 2}px`;
+        }
+        window.addEventListener('resize', resizeGame);
+
+        // Core Game Loop
+        function gameLoop() {
+            if (!gameActive) return;
+            
+            // Apply Screen Shake transformation Matrix on canvas offsets
+            ctx.save();
+            if (screenShakeAmount > 0) {
+                const shakeX = (Math.random() - 0.5) * screenShakeAmount;
+                const shakeY = (Math.random() - 0.5) * screenShakeAmount;
+                ctx.translate(shakeX, shakeY);
+                screenShakeAmount *= 0.85; // decay
+            }
+
+            ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+            
+            // 1. Draw Deep Aesthetic Gradient Background
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, gameCanvas.height);
+            bgGrad.addColorStop(0, '#05070a'); // Midnight dark
+            bgGrad.addColorStop(1, '#0d1321'); // Deep navy
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
+            
+            // Subtle Grid lines
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
+            ctx.lineWidth = 1;
+            backgroundGridOffset = (backgroundGridOffset - gameSpeed/3) % 60;
+            for (let x = backgroundGridOffset; x < gameCanvas.width; x += 60) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, gameCanvas.height); ctx.stroke();
+            }
+
+            // 2. Render Neon Timeline Tracks
+            ctx.lineCap = 'round';
+            
+            // Top Track - Electric Cyan
+            ctx.strokeStyle = 'rgba(0, 242, 254, 0.2)';
+            ctx.shadowColor = '#00f2fe';
+            ctx.shadowBlur = 10;
+            ctx.lineWidth = 8;
+            ctx.beginPath(); ctx.moveTo(0, trackYTop); ctx.lineTo(gameCanvas.width, trackYTop); ctx.stroke();
+            
+            ctx.strokeStyle = '#00f2fe';
+            ctx.shadowBlur = 20;
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, trackYTop); ctx.lineTo(gameCanvas.width, trackYTop); ctx.stroke();
+
+            // Bottom Track - Neon Gold
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.2)';
+            ctx.shadowColor = '#D4AF37';
+            ctx.shadowBlur = 10;
+            ctx.lineWidth = 8;
+            ctx.beginPath(); ctx.moveTo(0, trackYBottom); ctx.lineTo(gameCanvas.width, trackYBottom); ctx.stroke();
+            
+            ctx.strokeStyle = '#D4AF37';
+            ctx.shadowBlur = 20;
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, trackYBottom); ctx.lineTo(gameCanvas.width, trackYBottom); ctx.stroke();
+
+            ctx.shadowBlur = 0;
+            ctx.font = '600 10px Inter, sans-serif';
+            ctx.fillStyle = '#00f2fe';
+            ctx.fillText("AUDIO EFFECTS", 20, trackYTop - 15);
+            ctx.fillStyle = '#D4AF37';
+            ctx.fillText("VIDEO MASTER", 20, trackYBottom + 22);
+
+            // 3. Draw Scrolling Timeline Ruler Ticks
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.font = '10px Courier New';
+            timelineTicks.forEach(tick => {
+                tick.x -= gameSpeed;
+                ctx.beginPath();
+                ctx.moveTo(tick.x, 85);
+                ctx.lineTo(tick.x, 95);
+                ctx.stroke();
+                ctx.fillText(`00:00:${Math.floor(tick.frameNum / 24)}`, tick.x - 15, 80);
+            });
+            if (timelineTicks.length > 0 && timelineTicks[0].x < -100) {
+                const prevTicks = timelineTicks.shift();
+                timelineTicks.push({ x: timelineTicks[timelineTicks.length - 1].x + 80, frameNum: prevTicks.frameNum + 10 });
+            }
+
+            if (!isGameOver) {
+                // Gentle Speed increments (makes gameplay easy and highly approachable)
+                frameRateTimer++;
+                if (frameRateTimer % 1500 === 0) { // Slower acceleration
+                    gameSpeed += 0.2; 
+                }
+                
+                // Procedural Spawning Generators
+                if (frameRateTimer % 110 === 0) { // Less frequent obstacles
+                    const randTrack = Math.random() > 0.5 ? 'top' : 'bottom';
+                    obstacles.push(new Obstacle(randTrack));
+                }
+                if (frameRateTimer % 45 === 0) { // Plenty of tokens to collect
+                    const randTrack = Math.random() > 0.5 ? 'top' : 'bottom';
+                    renderTokens.push(new RenderToken(randTrack));
+                }
+
+                // Update & Render Player
+                player.update();
+                player.draw();
+
+                // 4. Update Render Tokens
+                for (let i = renderTokens.length - 1; i >= 0; i--) {
+                    const token = renderTokens[i];
+                    token.update();
+                    token.draw();
+                    
+                    const dx = player.x - token.x;
+                    const dy = player.y - token.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    
+                    // Collision check
+                    if (dist < player.radius + token.radius + 8) {
+                        combo++;
+                        const pts = token.isBonus ? 150 : 50;
+                        const pointsGained = pts * (combo > 5 ? 2 : 1);
+                        score += pointsGained;
+                        
+                        // Spawn floating notification
+                        floatingTexts.push(new FloatingText(token.x, token.y - 20, `+${pointsGained}`, token.isBonus ? '#00E676' : '#FFFFFF'));
+                        
+                        // Screen Shake (tiny)
+                        screenShakeAmount = 2;
+                        
+                        // Particle feedback
+                        const pColor = token.isBonus ? '#00E676' : '#F3E5AB';
+                        for (let j = 0; j < 8; j++) {
+                            particles.push(new Particle(token.x, token.y, pColor));
+                        }
+                        
+                        playBeep(500 + (combo * 15), 0.1, "sine", 700 + (combo * 15));
+                        renderTokens.splice(i, 1);
+                    } else if (token.x < -30) {
+                        renderTokens.splice(i, 1);
+                    }
+                }
+
+                // 5. Update Obstacles
+                for (let i = obstacles.length - 1; i >= 0; i--) {
+                    const obs = obstacles[i];
+                    obs.update();
+                    obs.draw();
+                    
+                    // Simple forgiving circle collision
+                    const dx = player.x - obs.x;
+                    const dy = player.y - obs.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    
+                    // Reduced collision distance for maximum mercy
+                    if (dist < (player.radius + obs.width/2 - 6)) {
+                        isGameOver = true;
+                        combo = 0;
+                        screenShakeAmount = 20; // Visual shake crash
+                        
+                        if (score > highScore) {
+                            highScore = score;
+                            localStorage.setItem('render_run_high_score', highScore);
+                        }
+                        
+                        // Red explosion particles
+                        for (let j = 0; j < 40; j++) {
+                            particles.push(new Particle(player.x, player.y, '#ff4e50'));
+                            particles.push(new Particle(player.x, player.y, '#FFFFFF'));
+                        }
+                        
+                        playBeep(200, 0.6, "sawtooth", 50);
+                    } else if (obs.x < -40) {
+                        obstacles.splice(i, 1);
+                    }
+                }
+            } else {
+                // ===== DRAW CUSTOM HIGH-TECH "WORK WITH ME" OVERLAY =====
+                // Glassmorphism background panel
+                ctx.fillStyle = 'rgba(10, 15, 25, 0.85)';
+                ctx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
+                
+                const panelW = 540;
+                const panelH = 260;
+                const panelX = (gameCanvas.width - panelW) / 2;
+                const panelY = (gameCanvas.height - panelH) / 2;
+                
+                // Panel Glow & Border
+                ctx.shadowColor = '#00f2fe';
+                ctx.shadowBlur = 30;
+                ctx.fillStyle = 'rgba(5, 7, 12, 0.9)';
+                ctx.beginPath(); ctx.roundRect(panelX, panelY, panelW, panelH, 16); ctx.fill();
+                
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = 'rgba(0, 242, 254, 0.3)';
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.roundRect(panelX, panelY, panelW, panelH, 16); ctx.stroke();
+
+                // Typography
+                ctx.font = '800 24px Inter, sans-serif';
+                ctx.fillStyle = '#FFFFFF';
+                ctx.textAlign = 'center';
+                ctx.fillText("EDITING SHOULD BE EASY", gameCanvas.width / 2, panelY + 60);
+                
+                ctx.font = '400 14px Inter, sans-serif';
+                ctx.fillStyle = '#C0C0C0';
+                ctx.fillText("Don't stress over complex keyframes, pacing, and retention drops.", gameCanvas.width / 2, panelY + 100);
+                
+                ctx.font = '600 15px Inter, sans-serif';
+                ctx.fillStyle = '#D4AF37';
+                ctx.fillText("Let me make your videos highly effective and stress-free.", gameCanvas.width / 2, panelY + 130);
+
+                ctx.font = '500 12px Inter, Courier New';
+                ctx.fillStyle = '#00f2fe';
+                ctx.fillText(`SCORE: ${score}   |   BEST: ${highScore}`, gameCanvas.width / 2, panelY + 175);
+
+                // --- CURSOR-ONLY REPLAY BUTTON DRAWING ---
+                const replayHover = (canvasMouseX >= replayBtnBox.x && canvasMouseX <= (replayBtnBox.x + replayBtnBox.w) &&
+                                     canvasMouseY >= replayBtnBox.y && canvasMouseY <= (replayBtnBox.y + replayBtnBox.h));
+                
+                ctx.beginPath(); ctx.roundRect(replayBtnBox.x, replayBtnBox.y, replayBtnBox.w, replayBtnBox.h, 6);
+                ctx.fillStyle = replayHover ? 'rgba(255, 255, 255, 0.1)' : 'transparent';
+                ctx.fill();
+                ctx.strokeStyle = replayHover ? '#FFFFFF' : 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                
+                ctx.font = '600 11px Inter, sans-serif';
+                ctx.fillStyle = replayHover ? '#FFFFFF' : '#AAAAAA';
+                ctx.fillText(replayBtnBox.text, replayBtnBox.x + replayBtnBox.w/2, replayBtnBox.y + 25);
+
+                // --- CURSOR-ONLY WORK BUTTON DRAWING ---
+                const workHover = (canvasMouseX >= workBtnBox.x && canvasMouseX <= (workBtnBox.x + workBtnBox.w) &&
+                                   canvasMouseY >= workBtnBox.y && canvasMouseY <= (workBtnBox.y + workBtnBox.h));
+                                   
+                ctx.beginPath(); ctx.roundRect(workBtnBox.x, workBtnBox.y, workBtnBox.w, workBtnBox.h, 6);
+                ctx.shadowColor = '#D4AF37';
+                ctx.shadowBlur = workHover ? 15 : 0;
+                ctx.fillStyle = workHover ? '#D4AF37' : 'rgba(212, 175, 55, 0.1)';
+                ctx.fill();
+                
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = '#D4AF37';
+                ctx.stroke();
+                
+                ctx.font = '700 11px Inter, sans-serif';
+                ctx.fillStyle = workHover ? '#000000' : '#D4AF37';
+                ctx.fillText(workBtnBox.text, workBtnBox.x + workBtnBox.w/2, workBtnBox.y + 25);
+            }
+
+            // 6. Draw & Clean Active visual Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            // 7. Render Floating score texts
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                floatingTexts[i].update();
+                floatingTexts[i].draw();
+                if (floatingTexts[i].alpha <= 0) {
+                    floatingTexts.splice(i, 1);
+                }
+            }
+
+            // 8. Restore Screen shake transformations
+            ctx.restore();
+
+            // 9. Draw HUD UI Overlay
+            if (!isGameOver) {
+                ctx.textAlign = 'left';
+                ctx.font = '800 14px Inter, sans-serif';
+                
+                // Left HUD Panel
+                ctx.fillStyle = '#FFFFFF';
+                ctx.shadowColor = '#00f2fe';
+                ctx.shadowBlur = 8;
+                ctx.fillText(`SCORE: ${score}`, 25, 30);
+                
+                ctx.font = '600 12px Inter, sans-serif';
+                ctx.fillStyle = '#D4AF37';
+                ctx.shadowColor = '#D4AF37';
+                ctx.fillText(`COMBO: x${combo > 0 ? combo : 1}`, 25, 48);
+                
+                // Right HUD Panel
+                ctx.textAlign = 'right';
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+                ctx.fillText(`BEST: ${highScore}`, gameCanvas.width - 25, 30);
+                ctx.font = '400 10px Inter, sans-serif';
+                ctx.fillText(`SPEED: ${(gameSpeed * 10).toFixed(0)}`, gameCanvas.width - 25, 48);
+            }
+            
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Connect Event triggers to Floating launcher buttons
+        gameFloatBtn.addEventListener('click', () => {
+            gameActive = true;
+            gameOverlay.classList.add('active');
+            resizeGame();
+            resetGame();
+            gameLoop();
+        });
+
+        gameCloseBtn.addEventListener('click', () => {
+            gameActive = false;
+            gameOverlay.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
